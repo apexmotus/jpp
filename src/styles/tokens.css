@@ -1,0 +1,41 @@
+/* Design tokens. The palette comes straight from the logo: neon pink, cyan and
+   yellow on near-black. Change a colour here and it changes everywhere. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #07060d;
+  --bg-raised: #0e0c18;
+  --surface: #151226;
+  --surface-2: #1e1a35;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
+
+  --text: #f6f4ff;
+  --muted: #b0abc9; /* 9.1:1 on --bg */
+  --faint: #8a85a6; /* 5.8:1 on --bg, 5.2:1 on --surface; for secondary text only */
+
+  --pink: #ff4fa3;
+  --violet: #8b5cff;
+  --cyan: #46d8ff;
+  --yellow: #ffe14d;
+  --danger: #ff7b8a;
+  --ok: #5eead4;
+
+  --on-bright: #170a18; /* text on pink/yellow buttons: 6.3:1 on --pink, 14.8:1 on --yellow */
+
+  --grad-neon: linear-gradient(110deg, var(--pink), var(--violet) 55%, var(--cyan));
+  --grad-pink: linear-gradient(135deg, #ff4fa3, #ff7ac2);
+
+  --font-display: 'Syne', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 68px;
+
+  --glow-pink: 0 0 0 1px rgba(255, 79, 163, 0.5), 0 10px 40px -10px rgba(255, 79, 163, 0.55);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# Jozi Party Plug
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Website for Jozi Party Plug: people browse the services, look through the portfolio gallery, and put together a booking request for their party.
 
-## Available Scripts
+Vite + React 19 + React Router. No backend yet (see [Bookings](#bookings)).
 
-In the project directory, you can run:
+## Running it
 
-### `npm start`
+```bash
+yarn install
+yarn dev        # http://localhost:3000
+yarn test       # unit tests for the booking logic
+yarn build      # production build into dist/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Where things live
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| To change…                    | Edit                                            |
+| ----------------------------- | ----------------------------------------------- |
+| Phone, email, address, social | `src/data/site.js`                              |
+| What can be booked, prices    | `src/data/assets.js`                            |
+| Dates that are fully booked   | `src/data/availability.js`                      |
+| Gallery photos and captions   | `src/data/gallery.js` + `assets-src/gallery/`   |
+| Colours, fonts, spacing       | `src/styles/tokens.css`                         |
 
-### `npm test`
+### Adding gallery photos
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Drop the original into `assets-src/gallery/` (any size, e.g. straight off a camera).
+2. Run `yarn images`. It writes web-sized WebP copies to `public/gallery/` and records each photo's dimensions.
+3. Add an entry for it in `src/data/gallery.js` (title, category, a short description for screen readers).
 
-### `npm run build`
+The category filter buttons on the gallery page are built from the categories you use.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prices
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Every asset in `src/data/assets.js` has `price: null`, which shows as "Quote on request". Set a number (rand) and the booking summary shows it, and once every selected item has a price it shows an estimated total. `unit: 'hour'` multiplies by the event length.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Blocking dates
 
-### `npm run eject`
+Add dates to `src/data/availability.js` and the booking form stops people choosing them for the assets affected. This is a hand-kept list until bookings are stored somewhere.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Bookings
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The booking flow is three steps: pick assets, enter event details, enter contact details and send.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+There is no server. "Send" builds a ready-written message and opens WhatsApp (to the number in `site.js`) or the person's email app. The request only reaches the business when the person presses send there. The in-progress booking is kept in the browser's `localStorage` so it survives a refresh.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+All the booking rules (date limits, availability, pricing, message text) are plain functions in `src/lib/booking.js` with tests in `src/lib/booking.test.js`.
 
-## Learn More
+When it's time for real bookings, the seams are:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- `src/data/availability.js` → load blocked dates from the database instead.
+- `onSend` in `src/pages/Book.jsx` → POST the booking to an API instead of opening WhatsApp.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deploying
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Deployed on Vercel. `vercel.json` rewrites every path to `index.html` so `/gallery` and `/book` work on a refresh or shared link.

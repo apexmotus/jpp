@@ -3,29 +3,17 @@
 	"version": "0.1.0",
 	"private": true,
 	"dependencies": {
-		"@testing-library/jest-dom": "^5.11.10",
-		"@testing-library/react": "^11.2.6",
-		"@testing-library/user-event": "^12.8.3",
-		"emailjs-com": "^2.6.4",
-		"jquery": "^3.6.0",
-		"particles-bg": "^2.5.5",
-		"prop-types": "^15.8.1",
+		"lucide-react": "^1.73.0",
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
-		"react-ga": "^3.3.0",
-		"react-zmage": "^0.8.5-beta.36",
-		"web-vitals": "^1.1.1"
+		"react-router-dom": "^7.18.5"
 	},
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
-		"preview": "vite preview"
-	},
-	"eslintConfig": {
-		"extends": [
-			"react-app",
-			"react-app/jest"
-		]
+		"preview": "vite preview",
+		"test": "vitest run",
+		"images": "node scripts/optimize-images.mjs"
 	},
 	"browserslist": {
 		"production": [
@@ -41,6 +29,8 @@
 	},
 	"devDependencies": {
 		"@vitejs/plugin-react": "^4.4.1",
-		"vite": "^6.3.5"
+		"sharp": "^0.35.5",
+		"vite": "^6.4.0",
+		"vitest": "^5.1.0"
 	}
 }
